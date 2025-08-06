@@ -1,0 +1,25 @@
+-- إنشاء واجهة
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+-- إنشاء نافذة
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 200, 0, 100)
+Frame.Position = UDim2.new(0.5, -100, 0.5, -50)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.Parent = ScreenGui
+
+-- إنشاء زر
+local Button = Instance.new("TextButton")
+Button.Size = UDim2.new(0, 180, 0, 40)
+Button.Position = UDim2.new(0, 10, 0, 30)
+Button.Text = "اضغطني!"
+Button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button.Parent = Frame
+
+-- حدث عند الضغط
+Button.MouseButton1Click:Connect(function()
+    Button.Text = "تم الضغط!"
+    Frame.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+end)
